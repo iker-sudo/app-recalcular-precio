@@ -1,0 +1,23 @@
+<div class="container">
+  <h1>{{ title() }}</h1>
+
+  <div class="card">
+    <div class="control-group">
+      <label>Precio: </label>
+      <input type="number" [value]="price()" (input)="setPrice($any($event.target).valueAsNumber)" min="0">
+    </div>
+    
+    <div class="control-group">
+      <label>Cantidad: </label>
+      <button (click)="minus()">-</button>
+      <span class="value">{{ quantity() }}</span>
+      <button (click)="plus()">+</button>
+    </div>
+
+    <div class="result">
+      <p>Total: <strong>{{ total() }}</strong></p>
+    </div>
+
+    <button class="reset-btn" (click)="reset()">Reset</button>
+  </div>
+</div>
